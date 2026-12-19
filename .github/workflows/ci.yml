@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: pip install sympy mpmath pytest
+      - name: Layer 1 - AST zero-float and exact verification
+        run: |
+          python scripts/check_ast.py scripts/verify_zero_float.py
+          python scripts/verify_zero_float.py
+      - name: Layer 2 - 50-dps mpmath numerical cross-check
+        run: python scripts/hp_check.py
+      - name: Layer 3 - Pytest suite (-W error)
+        run: pytest -W error -v
+      - name: Layer 4 - Pure-Init Lean 4.36.0 build, AuditAxioms, leanchecker
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd lean
+          $HOME/.elan/bin/lake build
+          $HOME/.elan/bin/lake env lean AuditAxioms.lean > /tmp/axiom_audit.log 2>&1
+          ! grep -qE 'sorryAx|ofReduceBool|trustCompiler' /tmp/axiom_audit.log
+          $HOME/.elan/bin/lake env leanchecker --fresh KatthanAmalgamation
+      - name: Layer 5 - TeX parity and SHA256SUMS verification
+        run: |
+          python scripts/check_tex_parity.py
+          sha256sum -c SHA256SUMS

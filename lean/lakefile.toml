@@ -1,0 +1,7 @@
+name = "katthan-amalgamation"
+version = "0.1.0"
+defaultTargets = ["KatthanAmalgamation"]
+
+[[lean_lib]]
+name = "KatthanAmalgamation"
+moreLeanArgs = ["-DwarningAsError=true"]
