@@ -6,7 +6,6 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{ragged2e}
 \usepackage{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
@@ -24,6 +23,7 @@
 \DeclareMathOperator{\spdim}{spdim}
 \DeclareMathOperator{\pdim}{pdim}
 \DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\link}{link}
 
 \title{Complete Resolution of Katth\"an's Lattice Amalgamation Conjecture on Stanley Projective Dimension}
 \author{Lluis Eriksson}
@@ -34,19 +34,18 @@
 \maketitle
 
 \begin{abstract}
-In 2015, Lukas Katth\"an (\emph{J.\ Algebraic Combin.}\ 42 (2015), no.\ 2, 507-536, doi:10.1007/s10801-015-0589-y; arXiv:1410.3666v2, Conjecture~8.3) conjectured that for finite (atomistic) lattices $L_2 \subseteq L_1$ satisfying $\spdim_{\mathbb{Q}}(L_2) < \spdim_{\mathbb{Q}}(L_1)$, the amalgamation $L_1 \# L_2$ always attains the lower bound $\spdim_{\mathbb{Q}}(L_1 \# L_2) = \spdim_{\mathbb{Q}}(L_1)$.
-We resolve this conjecture completely across every value of $p = \spdim_{\mathbb{Q}}(L_1)$ for finite atomistic bounded $0,1$-sublattices.
-First, we prove analytically that for every finite atomistic lattice $L_1$ with $\spdim_{\mathbb{Q}}(L_1) \ge 2$ and $L_2 = \{\hat{0}_{L_1}, \hat{1}_{L_1}\} \cong B_1$, one has $\spdim_{\mathbb{Q}}(L_1 \# B_1) = \spdim_{\mathbb{Q}}(L_1)$ via an explicit multigraded direct-sum decomposition; in particular, Conjecture~8.3 holds unconditionally whenever $p \le 2$.
+In 2015, Lukas Katth\"an (\emph{J.\ Algebraic Combin.}\ 42 (2015), no.\ 2, 507-536, doi:10.1007/s10801-015-0589-y; arXiv:1410.3666v2, Conjecture~8.3) conjectured that for finite (atomistic) lattices $L_2 \subseteq L_1$ (under his Section~3.1 meet-and-endpoint-preserving inclusion convention) satisfying $\spdim_{\mathbb{Q}}(L_2) < \spdim_{\mathbb{Q}}(L_1)$, the amalgamation $L_1 \# L_2$ always attains the lower bound $\spdim_{\mathbb{Q}}(L_1 \# L_2) = \spdim_{\mathbb{Q}}(L_1)$.
+We resolve this conjecture completely across every value of $p = \spdim_{\mathbb{Q}}(L_1)$.
+First, for finite atomistic lattices $L_2 \subseteq L_1$ with $p \le 2$ (under either Katth\"an's meet-and-endpoint-preserving convention or the stronger bounded $0,1$-sublattice convention), Conjecture~8.3 holds unconditionally: this follows both from Katth\"an's deletion Lemma~6.4 and from an explicit multigraded direct-sum decomposition for $L_1 \# B_1$ when $\spdim_{\mathbb{Q}}(L_1) \ge 2$.
 Second, we disprove Conjecture~8.3 unconditionally for every integer $p \ge 3$.
-The base counterexample at $p = 3$ is an explicit pair of finite atomistic lattices $L_2^{\mathrm{ab}} \subseteq L_1^{\mathrm{ab}}$ (of cardinalities $9$ and $24$, with $L_2^{\mathrm{ab}}$ a bounded $0,1$-sublattice of $L_1^{\mathrm{ab}}$ and $L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ a finite atomistic lattice of cardinality $33$) obtained by attaching two fresh atoms to a bounded sublattice of the $\lcm$-lattice of the edge ideal $I(K_{2,3})$, yielding
+Our primary counterexample at the minimum value $p = 3$ is an explicit pair of finite atomistic lattices $L_2^{\mathrm{ab}} \subseteq L_1^{\mathrm{ab}}$ (of cardinalities $9$ and $24$, with $L_2^{\mathrm{ab}}$ a meet-and-join-closed bounded $0,1$-sublattice of $L_1^{\mathrm{ab}}$ and $L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ finite atomistic of cardinality $33$) obtained by attaching two fresh atoms to a bounded sublattice of the $\lcm$-lattice of the edge ideal $I(K_{2,3})$, yielding
 \[
 \spdim_{\mathbb{Q}}(L_2^{\mathrm{ab}}) = 2 \;<\; \spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}}) = 3 \;<\; \spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}) = 4.
 \]
-The lower bounds on Stanley depth are witnessed by explicit Herzog-Vladoiu-Zheng (HVZ) interval partitions of sizes $6$, $26$, and $36$, and the strict obstruction $\sdepth(S / I_{L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}}) \le 4$ is proved by a six-step combinatorial argument on a five-face core.
-Taking Cartesian products with Boolean lattices $B_{p-3}$ yields strictly atomistic bounded $0,1$-sublattice counterexamples with $\spdim_{\mathbb{Q}}: p - 1 < p < p + 1$ for every $p \ge 3$.
-We also record the underlying six-variable non-atomistic $0,1$-sublattice witness $(L_1^{\mathrm{base}}, L_2^{\mathrm{base}})$ with a three-step obstruction proof.
-Regarding verification, the general $B_1$-amalgamation theorem, the six-step and three-step obstruction deductions (given the facet-superset characterizations), and the Cartesian-product shift theorem are proved analytically.
-The finite lattice axioms, canonical generator lists, $\lcm$-lattice isomorphisms, explicit HVZ partitions, facet-superset checks, and exact $\mathbb{Z}$-homology Smith normal form Betti numbers are verified by exact zero-float integer Python (\texttt{scripts/verify\_zero\_float.py}, AST counts $(0,0,0)$), cross-checked numerically at 50 decimal digits with \texttt{mpmath} (\texttt{scripts/hp\_check.py}, numerical cross-check only, not a proof of exactness), and partially formalized in pure-\texttt{Init} Lean~4.36.0 (57 kernel-audited declarations, \texttt{-DwarningAsError=true}, \texttt{leanchecker --fresh} exit~0, all axioms contained in $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$).
+Iterating Katth\"an's rank-one Boolean shift $\spdim_{\mathbb{Q}}(L \times B_1) = \spdim_{\mathbb{Q}}(L) + 1$ produces finite atomistic bounded $0,1$-sublattice counterexamples with $\spdim_{\mathbb{Q}}: p - 1 < p < p + 1$ for every $p \ge 3$.
+We also record the underlying six-variable non-atomistic $0,1$-sublattice witness $(L_1^{\mathrm{base}}, L_2^{\mathrm{base}})$ (giving a three-step obstruction proof to which the eight-variable obstruction reduces directly via the link of $\{4,6\}$), as well as a strictly smaller cardinality atomistic counterexample of sizes $(9, 23, 32)$ obtained by deleting atom $32$ and inserting atom $3$.
+All mathematical certificates needed to verify the disproof (the canonical ideals, all $79$ Herzog-Vladoiu-Zheng intervals, the five facet-superset characterizations, the four base facets, and the analytical obstruction and shift proofs) are printed in full in the manuscript.
+Supplementary execution artifacts (an exact zero-float Python verifier, a 50-digit \texttt{mpmath} Hilbert-series numerical cross-check at $t \in \{1/3,1/5,1/7\}$ only, a \texttt{pytest} suite, and a pure-\texttt{Init} Lean~4.36.0 development checking structural Boolean predicates, computable partition predicates, and the logical obstruction deductions) are hosted in the public repository listed in Appendix~\ref{app:verif}; those external execution logs cannot be authenticated from the standalone TeX text alone.
 \end{abstract}
 
 \section{Introduction}
@@ -59,96 +58,108 @@ M = \bigoplus_{j=1}^{r} u_j K[Z_j],
 where each $u_j \in M$ is homogeneous, $Z_j \subseteq \{x_1, \dots, x_n\}$, and $u_j K[Z_j]$ is a free $K[Z_j]$-submodule of $M$.
 The \emph{Stanley depth} $\sdepth_S(M)$ is the maximum of $\min_j |Z_j|$ over all Stanley decompositions of $M$, and the \emph{Stanley projective dimension} is $\spdim_S(M) := n - \sdepth_S(M)$.
 
-By a theorem of Ichim, Katth\"an, and Moyano-Fern\'andez~\cite{IKM17} (following the $\lcm$-lattice framework of Gasharov, Peeva, and Welker~\cite{GPW99}), if $I \subset S$ and $I' \subset S'$ are monomial ideals admitting a surjective join-preserving map $L_I \twoheadrightarrow L_{I'}$ between their $\lcm$-lattices, then $\spdim_{S'}(S'/I') \le \spdim_S(S/I)$.
-In particular, for any finite atomistic lattice $L$, the invariant
+By a theorem of Ichim, Katth\"an, and Moyano-Fern\'andez~\cite[Theorem~4.5]{IKM17} (extending the $\lcm$-lattice framework of Gasharov, Peeva, and Welker~\cite{GPW99}), if $I \subset S$ and $I' \subset S'$ are monomial ideals admitting a surjective join-preserving map $\delta : L_I \twoheadrightarrow L_{I'}$ between their $\lcm$-lattices satisfying
+\[
+\delta^{-1}(\hat{0}) = \{\hat{0}\},
+\]
+then $\spdim_{S'}(S'/I') \le \spdim_S(S/I)$.
+(The hypothesis $\delta^{-1}(\hat{0}) = \{\hat{0}\}$ is essential: without it, mapping a nontrivial generator to $\hat{0}$ can increase $\spdim$.)
+In particular, applying this to mutually inverse order isomorphisms (which automatically satisfy $\delta^{-1}(\hat{0}) = \{\hat{0}\}$), for any finite atomistic lattice $L$ the invariant
 \[
 \spdim_{\mathbb{Q}}(L) := \spdim_S(S/I)
 \]
-is independent of the choice of monomial ideal $I \subset S$ with $L_I \cong L$ (and independent of the base field $K$, as Stanley decompositions of monomial quotients depend only on monomial combinatorics; the subscript $\mathbb{Q}$ in Katth\"an's notation stands for ``quotient'').
-For a non-atomistic finite lattice $L$, Katth\"an sets $\spdim_{\mathbb{Q}}(L) := \spdim_{\mathbb{Q}}(L^{\mathrm{Atom}})$, where $L^{\mathrm{Atom}}$ is the atomistic sublattice generated by the atoms of $L$.
+is independent of the choice of monomial ideal $I \subset S$ with $L_I \cong L$ (and independent of the base field $K$, since Stanley decompositions of monomial quotients depend only on monomial combinatorics; the subscript $\mathbb{Q}$ in Katth\"an's notation stands for ``quotient'').
+For a non-atomistic finite lattice $L$, define its \emph{atomistic reduction} $L^{\mathrm{Atom}}$ to be the poset of all joins in $L$ of subsets of the atom set $A(L)$ (including the empty join $\hat{0}_L$), equipped with the induced order from $L$.
+Note that $L^{\mathrm{Atom}}$ is itself a finite atomistic lattice (with the same joins of atoms as $L$, and with the meet of $x, y \in L^{\mathrm{Atom}}$ given by the join of all atoms below both $x$ and $y$), although $L^{\mathrm{Atom}}$ need not be meet-closed inside $L$ in general.
+Following Katth\"an~\cite[Section~6]{Katthan15}, we set $\spdim_{\mathbb{Q}}(L) := \spdim_{\mathbb{Q}}(L^{\mathrm{Atom}})$ for any finite lattice $L$.
 
-Given two finite lattices $L_2 \subseteq L_1$, Katth\"an~\cite[Section~5]{Katthan15} defines their \emph{amalgamation}
+In Section~3.1 of~\cite{Katthan15}, Katth\"an explicitly adopts the convention that a lattice inclusion $L_2 \subseteq L_1$ preserves meets as well as the distinguished minimum and maximum elements $\hat{0}$ and $\hat{1}$ (join preservation is \emph{not} required).
+Given two finite lattices $L_2 \subseteq L_1$ under this convention, Katth\"an~\cite[Section~5]{Katthan15} defines their \emph{amalgamation}
 \[
 L_1 \# L_2 := (L_1 \times \{0\}) \cup (L_2 \times \{1\}),
 \]
 ordered by $(a, i) \le (b, j)$ if and only if $a \le b$ in $L_1$ and $i \le j$ (with $0 < 1$).
-Katth\"an proved that the Betti numbers satisfy $\beta_i(L_1 \# L_2) = \beta_i(L_1) + \beta_{i-1}(L_2)$ (with $\beta_0(L_2) = 1$), so that
+Katth\"an proved that the total Betti numbers satisfy $\beta_i(L_1 \# L_2) = \beta_i(L_1) + \beta_{i-1}(L_2)$ with $\beta_0(L_2) = 1$ (Theorem~5.6 of arXiv:1410.3666v2), so that
 \[
 \pdim_{\mathbb{Q}}(L_1 \# L_2) = \max\bigl(\pdim_{\mathbb{Q}}(L_1),\, \pdim_{\mathbb{Q}}(L_2) + 1\bigr),
 \]
-and established the Stanley-projective-dimension bounds (Lemma~6.2 of arXiv:1410.3666v2)
+and established the Stanley-projective-dimension bounds (Lemma~6.3 of arXiv:1410.3666v2)
 \begin{equation}\label{eq:amal-bounds}
 \max\bigl(\spdim_{\mathbb{Q}}(L_1),\, \spdim_{\mathbb{Q}}(L_2) + 1\bigr)
 \;\le\; \spdim_{\mathbb{Q}}(L_1 \# L_2)
 \;\le\; \spdim_{\mathbb{Q}}(L_1) + 1.
 \end{equation}
-In view of these inequalities and the Betti formula, Katth\"an formulated the following conjecture (Conjecture~8.3, labeled \texttt{conj:amal}, in arXiv:1410.3666v2~\cite{Katthan15}):
+In view of~\eqref{eq:amal-bounds} and Theorem~5.6, Katth\"an formulated the following conjecture (Conjecture~8.3, labeled \texttt{conj:amal}, in arXiv:1410.3666v2~\cite{Katthan15}):
 
 \begin{quote}
 \textbf{Conjecture (Katth\"an, 2015).}
 \emph{Let $L_2 \subseteq L_1$ be two (finite atomistic) lattices. If $\spdim_{\mathbb{Q}}(L_2) < \spdim_{\mathbb{Q}}(L_1)$, then $\spdim_{\mathbb{Q}}(L_1 \# L_2) = \spdim_{\mathbb{Q}}(L_1)$. In other words, the lower bound in~\eqref{eq:amal-bounds} is always attained.}
 \end{quote}
 
-Note that the conjecture is posed for $L_2 \subseteq L_1$ in the context of finite lattices and their amalgamations (with ``finite atomistic'' parenthetical).
-To rule out any ambiguity over the interpretation of $L_2 \subseteq L_1$ or atomisticity, our primary counterexamples satisfy the \emph{strongest} hypotheses simultaneously: $L_1$, $L_2$, and $L_1 \# L_2$ are all finite atomistic lattices, and $L_2$ is a bounded $0,1$-sublattice of $L_1$ (containing $\hat{0}_{L_1}$ and $\hat{1}_{L_1}$ and closed under both meet and join in $L_1$).
+Our primary counterexamples satisfy not only Katth\"an's Section~3.1 meet-and-endpoint-preserving inclusion convention, but also the strictly stronger condition that $L_1$, $L_2$, and $L_1 \# L_2$ are all finite atomistic lattices and $L_2$ is a bounded $0,1$-sublattice of $L_1$ (containing $\hat{0}_{L_1}$ and $\hat{1}_{L_1}$ and closed under both meet and join in $L_1$).
 
 \medskip
-\noindent\textbf{Main results.}
-We settle Katth\"an's amalgamation conjecture completely with a sharp threshold at $p = \spdim_{\mathbb{Q}}(L_1) = 3$:
+\noindent\textbf{Main results and attribution.}
+The principal new contribution of this paper is the explicit counterexample at the minimum possible parameter $p = \spdim_{\mathbb{Q}}(L_1) = 3$ together with its atomistic lifting construction and resulting all-$p \ge 3$ disproof:
 \begin{enumerate}
 \item \textbf{Positive threshold (Theorem~\ref{thm:positive}).}
 For every finite atomistic lattice $L_1$ with $\spdim_{\mathbb{Q}}(L_1) \ge 2$ and $B_1 = \{\hat{0}_{L_1}, \hat{1}_{L_1}\} \subseteq L_1$, one has $\spdim_{\mathbb{Q}}(L_1 \# B_1) = \spdim_{\mathbb{Q}}(L_1)$.
-Consequently, for every pair of finite atomistic lattices $L_2 \subseteq L_1$ (with $L_2$ a bounded $0,1$-sublattice) satisfying $\spdim_{\mathbb{Q}}(L_1) \le 2$ and $\spdim_{\mathbb{Q}}(L_2) < \spdim_{\mathbb{Q}}(L_1)$, Conjecture~8.3 holds unconditionally.
+As we note, this follows directly from Katth\"an's deletion Lemma~6.4~\cite{Katthan15}; we also give a self-contained multigraded direct-sum decomposition.
+Consequently, for every pair of finite atomistic lattices $L_2 \subseteq L_1$ (under Katth\"an's Section~3.1 convention, hence also for bounded $0,1$-sublattices) satisfying $\spdim_{\mathbb{Q}}(L_1) \le 2$ and $\spdim_{\mathbb{Q}}(L_2) < \spdim_{\mathbb{Q}}(L_1)$, Conjecture~8.3 holds unconditionally.
 
-\item \textbf{Minimal strictly atomistic counterexample (Theorem~\ref{thm:base-ce}).}
-There exist finite atomistic lattices $L_2^{\mathrm{ab}} \subseteq L_1^{\mathrm{ab}}$ (bounded $0,1$-sublattice, $|L_2^{\mathrm{ab}}| = 9$, $|L_1^{\mathrm{ab}}| = 24$, $|L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}| = 33$, with $L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ also finite atomistic) such that
+\item \textbf{Strictly atomistic counterexample at $p = 3$ (Theorem~\ref{thm:base-ce}).}
+There exist finite atomistic lattices $L_2^{\mathrm{ab}} \subseteq L_1^{\mathrm{ab}}$ (bounded meet-and-join-closed $0,1$-sublattice, $|L_2^{\mathrm{ab}}| = 9$, $|L_1^{\mathrm{ab}}| = 24$, $|L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}| = 33$, with $L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ also finite atomistic) such that
 \[
 \spdim_{\mathbb{Q}}(L_2^{\mathrm{ab}}) = 2 \;<\; \spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}}) = 3 \;<\; \spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}) = 4.
 \]
 Thus the upper bound in~\eqref{eq:amal-bounds} is attained while the lower bound fails strictly.
+In Remark~\ref{rem:smaller}, we also record a strictly smaller cardinality variant $(X, Y)$ with $|Y| = 9$, $|X| = 23$, and $|X \# Y| = 32$.
 
 \item \textbf{Disproof for all $p \ge 3$ (Theorem~\ref{thm:all-p}).}
 For every integer $p \ge 3$, setting $L_1^{(p)} := L_1^{\mathrm{ab}} \times B_{p-3}$ and $L_2^{(p)} := L_2^{\mathrm{ab}} \times B_{p-3}$ yields finite atomistic lattices with $L_2^{(p)}$ a bounded $0,1$-sublattice of $L_1^{(p)}$, $L_1^{(p)} \# L_2^{(p)} \cong (L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}) \times B_{p-3}$ finite atomistic, and
 \[
-\spdim_{\mathbb{Q}}(L_2^{(p)}) = p - 1 \;<\; \spdim_{\mathbb{Q}}(L_1^{(p)}) = p \;<\; \spdim_{\mathbb{Q}}(L_1^{(p)} \# L_2^{(p)}) = p + 1.
+\spdim_{\mathbb{Q}}(L_2^{(p)}) = p - 1 \;<\; \spdim_{\mathbb{Q}}(L_1^{(p)}) = p \;<\; \spdim_{\mathbb{Q}}(L_1^{(p)} \# L_2^{(p)}) = p + 1,
 \]
+using the rank-one Boolean shift already contained in the proof of Katth\"an's Lemma~6.3~\cite{Katthan15} (for which we also record the direct realization).
 
-\item \textbf{Six-variable non-atomistic witness and projective-dimension gap (Proposition~\ref{prop:base-nonatom}).}
-The underlying pair $(L_1^{\mathrm{base}}, L_2^{\mathrm{base}})$ drawn directly from the $\lcm$-lattice of the edge ideal $I(K_{2,3})$ has $|L_1^{\mathrm{base}}| = 22$, $|L_2^{\mathrm{base}}| = 7$, $|L_1^{\mathrm{base}} \# L_2^{\mathrm{base}}| = 29$ (six variables in the amalgamation), and $\spdim_{\mathbb{Q}}: 2 < 3 < 4$, with a three-step obstruction proof.
-We also compute the torsion-free $\mathbb{Z}$-homology Betti numbers of all six lattices, showing that over every field $K$, $\pdim_K(L_1^{\mathrm{ab}}) = 4$, $\pdim_K(L_2^{\mathrm{ab}}) = 2$, and $\pdim_K(L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}) = 4$.
+\item \textbf{Six-variable non-atomistic witness, link reduction, and homological context (Proposition~\ref{prop:base-nonatom}).}
+The underlying pair $(L_1^{\mathrm{base}}, L_2^{\mathrm{base}})$ drawn from the $\lcm$-lattice of the edge ideal $I(K_{2,3})$ has $|L_1^{\mathrm{base}}| = 22$, $|L_2^{\mathrm{base}}| = 7$, $|L_1^{\mathrm{base}} \# L_2^{\mathrm{base}}| = 29$ (six variables in the amalgamation), and $\spdim_{\mathbb{Q}}: 2 < 3 < 4$, with a three-step obstruction proof.
+The link of $\{4,6\}$ in $\Delta(I_{L_A^{\mathrm{ab}}})$ is isomorphic to $\Delta(I_{L_A^{\mathrm{base}}})$, giving a direct second explanation of the eight-variable obstruction.
 \end{enumerate}
 
 \section{Preliminaries: Canonical Realization and HVZ Partitions}
 
 Let $L$ be a finite lattice with bottom element $\hat{0}$, top element $\hat{1}$, atom set $A(L)$, and set of meet-irreducible elements $M(L)$ (elements $e \in L \setminus \{\hat{1}\}$ having a unique upper cover in $L$).
-Assume $L$ is finite and atomistic, meaning every $x \in L \setminus \{\hat{0}\}$ equals the join of $\{\,a \in A(L) : a \le x\,\}$.
+We recall the minimal squarefree monomial ideal realization due to Phan~\cite[Theorem~2.1]{Phan05} (cf.\ also Mapes's construction used in Katth\"an's Lemma~6.4~\cite{Katthan15}).
 
-\begin{lemma}[Canonical meet-irreducible realization]\label{lem:canon}
-Let $L$ be a finite atomistic lattice with $M(L) = \{e_0, \dots, e_{n-1}\}$.
+\begin{lemma}[Phan's meet-irreducible realization~\cite{Phan05}]\label{lem:canon}
+Let $L$ be any finite lattice with $M(L) = \{e_0, \dots, e_{n-1}\}$.
 In $S = K[x_0, \dots, x_{n-1}]$, define the squarefree monomial ideal
 \[
 I_L := \bigl(m_a : a \in A(L)\bigr), \qquad m_a := \prod_{0 \le i < n,\; a \nleq e_i} x_i.
 \]
-Then the map $\varphi : L \to 2^{\{0,\dots,n-1\}}$ given by $\varphi(x) := \{i : x \nleq e_i\}$ is an order isomorphism from $L$ onto the $\lcm$-lattice $L_{I_L}$ (identifying subsets with squarefree monomials).
-In particular, $\spdim_{\mathbb{Q}}(L) = n - \sdepth_S(S/I_L)$.
+Then the map $\varphi : L^{\mathrm{Atom}} \to 2^{\{0,\dots,n-1\}}$ given by $\varphi(x) := \{i : x \nleq e_i\}$ is an order isomorphism from $L^{\mathrm{Atom}}$ onto the $\lcm$-lattice $L_{I_L}$ (identifying subsets with squarefree monomials).
+In particular, $\spdim_{\mathbb{Q}}(L) = n - \sdepth_S(S/I_L)$, and when $L$ is atomistic we have $L_{I_L} \cong L$.
 \end{lemma}
 
 \begin{proof}
-In any finite lattice, every element $x$ is the meet of the meet-irreducible elements above it, so $x \le y$ if and only if $\{i : y \le e_i\} \subseteq \{i : x \le e_i\}$, which is equivalent to $\varphi(x) \subseteq \varphi(y)$.
-Thus $\varphi$ is injective, order-preserving, and order-reflecting.
-For any subset $T \subseteq A(L)$ with join $x = \bigvee T$, we have $x \le e_i \iff \forall a \in T,\, a \le e_i$, so $\varphi(x) = \bigcup_{a \in T} \varphi(a)$, which corresponds to $\lcm(m_a : a \in T)$ (with $\varphi(\hat{0}) = \emptyset$ corresponding to $1$).
-Because $L$ is atomistic, every $x \in L$ is a join of atoms, so $\varphi(L) = L_{I_L}$.
-The final claim follows from the $\lcm$-lattice invariance theorem~\cite{IKM17}.
+In any finite lattice $L$, every element $x \in L$ is the meet of the meet-irreducible elements above it.
+Thus, for any $x, y \in L^{\mathrm{Atom}} \subseteq L$, we have $x \le y$ if and only if $\{i : y \le e_i\} \subseteq \{i : x \le e_i\}$, which is equivalent to $\varphi(x) \subseteq \varphi(y)$.
+Hence $\varphi$ is injective, order-preserving, and order-reflecting.
+For any subset $T \subseteq A(L)$ with join $x = \bigvee_L T \in L^{\mathrm{Atom}}$, we have $x \le e_i \iff \forall a \in T,\, a \le e_i$, so $\varphi(x) = \bigcup_{a \in T} \varphi(a)$, corresponding to $\lcm(m_a : a \in T)$ (with $\varphi(\hat{0}) = \emptyset$ corresponding to $1$).
+By definition of $L^{\mathrm{Atom}}$, this gives $\varphi(L^{\mathrm{Atom}}) = L_{I_L}$.
+Since $\varphi$ is an order isomorphism (hence satisfies $\varphi^{-1}(\hat{0}) = \{\hat{0}\}$), the final claim follows from~\cite[Theorem~4.5]{IKM17} and the definition $\spdim_{\mathbb{Q}}(L) = \spdim_{\mathbb{Q}}(L^{\mathrm{Atom}})$.
 \end{proof}
 
 Let $\Delta(I_L) \subseteq 2^{\{0,\dots,n-1\}}$ be the Stanley-Reisner simplicial complex of $I_L$, consisting of all subsets $F \subseteq \{0,\dots,n-1\}$ that contain the support of no generator $m_a$ ($a \in A(L)$).
-By the theorem of Herzog, Vladoiu, and Zheng~\cite[Theorem~2.1]{HVZ09} (HVZ), for any integer $s \ge 0$ we have $\sdepth_S(S/I_L) \ge s$ if and only if the face poset of $\Delta(I_L)$ admits a partition into pairwise disjoint Boolean intervals $[A_j, B_j] := \{F : A_j \subseteq F \subseteq B_j\}$ such that $B_j \in \Delta(I_L)$ and $|B_j| \ge s$ for every $j$.
+By Herzog, Vladoiu, and Zheng~\cite[Theorems~2.1 and~2.4, Corollary~2.5]{HVZ09} (HVZ), for any integer $s \ge 0$ we have $\sdepth_S(S/I_L) \ge s$ if and only if the face poset of $\Delta(I_L)$ admits a partition into pairwise disjoint Boolean intervals $[A_j, B_j] := \{F : A_j \subseteq F \subseteq B_j\}$ such that $B_j \in \Delta(I_L)$ and $|B_j| \ge s$ for every $j$.
+(Both the forward construction of a Stanley decomposition from an interval partition and the converse extraction of an interval partition from an arbitrary Stanley decomposition are established in~\cite{HVZ09}, culminating in Corollary~2.5.)
 We call such a partition an \emph{$s$-valid HVZ partition} of $\Delta(I_L)$.
-Note that every $B_j$ must be contained in some facet of $\Delta(I_L)$ of cardinality at least $s$; in particular, if some face $F \in \Delta(I_L)$ lies in no facet of cardinality at least $s$, then no $s$-valid HVZ partition exists and $\sdepth_S(S/I_L) < s$.
+Every $B_j$ must be contained in some facet of $\Delta(I_L)$ of cardinality at least $s$; in particular, if some face $F \in \Delta(I_L)$ lies in no facet of cardinality at least $s$, then no $s$-valid HVZ partition exists and $\sdepth_S(S/I_L) < s$.
 
 \section{Sharp Positive Threshold (\texorpdfstring{$p \le 2$}{p <= 2})}
 
-We first prove that Katth\"an's conjecture holds unconditionally whenever $L_2 \cong B_1$, and hence for all finite atomistic bounded $0,1$-sublattice pairs with $\spdim_{\mathbb{Q}}(L_1) \le 2$.
+We observe that Katth\"an's conjecture holds unconditionally whenever $L_2 \cong B_1$, and hence for all finite atomistic lattice inclusions (under Katth\"an's Section~3.1 convention) with $\spdim_{\mathbb{Q}}(L_1) \le 2$.
 
 \begin{theorem}\label{thm:positive}
 Let $L_1$ be a finite atomistic lattice with $\spdim_{\mathbb{Q}}(L_1) \ge 2$, and let $B_1 := \{\hat{0}_{L_1}, \hat{1}_{L_1}\} \subseteq L_1$.
@@ -156,61 +167,50 @@ Then
 \[
 \spdim_{\mathbb{Q}}(L_1 \# B_1) = \spdim_{\mathbb{Q}}(L_1).
 \]
-More generally, if $L_1$ is a finite atomistic lattice with $\spdim_{\mathbb{Q}}(L_1) \le 2$ and $L_2 \subseteq L_1$ is a finite atomistic bounded $0,1$-sublattice with $\spdim_{\mathbb{Q}}(L_2) < \spdim_{\mathbb{Q}}(L_1)$, then $\spdim_{\mathbb{Q}}(L_1 \# L_2) = \spdim_{\mathbb{Q}}(L_1)$.
+More generally, if $L_1$ is a finite atomistic lattice with $\spdim_{\mathbb{Q}}(L_1) \le 2$ and $L_2 \subseteq L_1$ is a finite atomistic lattice under Katth\"an's meet-and-endpoint-preserving inclusion convention (in particular, any bounded $0,1$-sublattice) with $\spdim_{\mathbb{Q}}(L_2) < \spdim_{\mathbb{Q}}(L_1)$, then $\spdim_{\mathbb{Q}}(L_1 \# L_2) = \spdim_{\mathbb{Q}}(L_1)$.
 \end{theorem}
 
 \begin{proof}
 Suppose first that $\spdim_{\mathbb{Q}}(L_1) \ge 2$.
-Then $|A(L_1)| \ge 2$ (if $|A(L_1)| = 0$ then $L_1 = \{\hat{0}\}$ has $\spdim_{\mathbb{Q}} = 0$, and if $|A(L_1)| = 1$ then $L_1 \cong B_1$ has $\spdim_{\mathbb{Q}} = 1$).
-Hence $|L_1| \ge 4$, and since every element of $L_1$ is a meet of elements of $M(L_1)$, we have $m := |M(L_1)| \ge 2$ and $\hat{0}_{L_1} \notin M(L_1)$ (as $\hat{0}_{L_1}$ is covered by at least two distinct atoms).
+We note first that this follows immediately from Katth\"an's deletion Lemma~6.4~\cite{Katthan15}: in $L := L_1 \# B_1$, the element $v = (\hat{0}_{L_1}, 1)$ is meet-irreducible (its unique upper cover is $(\hat{1}_{L_1}, 1)$) of rank~$1$, so Lemma~6.4 with parameter $2$ yields $\spdim_{\mathbb{Q}}(L) \le \max\{2, \spdim_{\mathbb{Q}}(L \setminus \{v\})\}$.
+In $L \setminus \{v\}$, the element $(\hat{1}_{L_1}, 1)$ lies above no new atom, so $(L \setminus \{v\})^{\mathrm{Atom}} \cong L_1$, giving $\spdim_{\mathbb{Q}}(L) \le \max\{2, \spdim_{\mathbb{Q}}(L_1)\} = \spdim_{\mathbb{Q}}(L_1)$, and equality follows from~\eqref{eq:amal-bounds}.
 
-Let us determine $M(L_1 \# B_1)$, where $L_1 \# B_1 = (L_1 \times \{0\}) \cup \{(\hat{0}, 1), (\hat{1}, 1)\}$ (writing $\hat{0} = \hat{0}_{L_1}$ and $\hat{1} = \hat{1}_{L_1}$):
+For completeness, we also record the explicit multigraded direct-sum proof, which exhibits the Stanley decomposition directly without invoking Lemma~6.4.
+Since $\spdim_{\mathbb{Q}}(L_1) \ge 2$, we have $|A(L_1)| \ge 2$, hence $|L_1| \ge 4$, $m := |M(L_1)| \ge 2$, and $\hat{0}_{L_1} \notin M(L_1)$.
+Writing $\hat{0} = \hat{0}_{L_1}$ and $\hat{1} = \hat{1}_{L_1}$, the meet-irreducible elements of $L_1 \# B_1 = (L_1 \times \{0\}) \cup \{(\hat{0}, 1), (\hat{1}, 1)\}$ are precisely:
 \begin{itemize}
-\item $(\hat{1}, 1)$ is the top element, so it is not meet-irreducible.
-\item $(\hat{1}, 0)$ and $(\hat{0}, 1)$ each have the unique upper cover $(\hat{1}, 1)$, so both are meet-irreducible; denote their variables by $w$ and $y_0$, respectively.
-\item $(\hat{0}, 0)$ is covered by $(\hat{0}, 1)$ and by $(a, 0)$ for all $a \in A(L_1)$, so it has at least three covers and is not meet-irreducible.
-\item For any $x \in L_1 \setminus \{\hat{0}, \hat{1}\}$, we have $x \not\le \hat{0}$ and $x < \hat{1}$, so $(\hat{1}, 1)$ is not a cover of $(x, 0)$ (since $(x, 0) < (\hat{1}, 0) < (\hat{1}, 1)$). Thus the covers of $(x, 0)$ in $L_1 \# B_1$ correspond bijectively to the covers of $x$ in $L_1$, and $(x, 0) \in M(L_1 \# B_1)$ if and only if $x \in M(L_1)$.
+\item $(\hat{1}, 0)$ and $(\hat{0}, 1)$, each uniquely covered by $(\hat{1}, 1)$ (assign variables $w$ and $y_0$);
+\item $(e, 0)$ for $e \in M(L_1)$, because for any $x \in L_1 \setminus \{\hat{0}, \hat{1}\}$ the element $(\hat{1}, 1)$ lies strictly above $(\hat{1}, 0) > (x, 0)$ and $x \not\le \hat{0}$, so covers of $(x, 0)$ in $L_1 \# B_1$ coincide with covers of $x$ in $L_1$ (assign variables $Z = \{x_1, \dots, x_m\}$).
 \end{itemize}
-Therefore $M(L_1 \# B_1) = \{(e, 0) : e \in M(L_1)\} \sqcup \{(\hat{1}, 0), (\hat{0}, 1)\}$, of size $m + 2$.
-Let $Z = \{x_1, \dots, x_m\}$ be the variables indexed by $M(L_1)$, let $S_1 = K[Z]$, and let $S = K[y_0, w, Z]$.
-By Lemma~\ref{lem:canon}, the atoms of $L_1 \# B_1$ are $\{(a, 0) : a \in A(L_1)\} \sqcup \{(\hat{0}, 1)\}$; for each $a \in A(L_1)$, we have $(a, 0) \le (\hat{1}, 0)$ and $(a, 0) \nleq (\hat{0}, 1)$, giving the generator $y_0 m_a^{L_1}$; for $(\hat{0}, 1)$, we have $(\hat{0}, 1) \le (\hat{0}, 1)$ and $(\hat{0}, 1) \nleq (e, 0)$ for all $e \in M(L_1) \cup \{\hat{1}\}$, giving the generator $w z$ where $z := x_1 \cdots x_m$.
-Hence $I_{L_1 \# B_1} = (y_0 I_{L_1},\, w z)$.
-
-Note that every generator $m_a^{L_1}$ divides $z$, and since $A(L_1) \ne \emptyset$, we have $z \in I_{L_1}$, so $(I_{L_1}, w z) = I_{L_1}$.
-Partitioning the monomials of $S \setminus I_{L_1 \# B_1}$ according to divisibility by $y_0$ and $w$ gives an exact $\mathbb{Z}^{m+2}$-graded direct-sum decomposition
+The element $(\hat{0}, 0)$ has at least three covers (at least two atoms in $L_1 \times \{0\}$ together with $(\hat{0}, 1)$), and $(\hat{1}, 1)$ is the top element.
+Thus $|M(L_1 \# B_1)| = m + 2$.
+Setting $S_1 = K[Z]$, $S = K[y_0, w, Z]$, and $z := x_1 \cdots x_m$, Lemma~\ref{lem:canon} yields $I_{L_1 \# B_1} = (y_0 I_{L_1}, w z)$.
+Since every generator $m_a^{L_1}$ divides $z$ and $A(L_1) \ne \emptyset$, we have $z \in I_{L_1}$ and hence $(I_{L_1}, w z) = I_{L_1}$.
+Splitting monomials of $S \setminus I_{L_1 \# B_1}$ by divisibility by $y_0$ and $w$ gives the exact $\mathbb{Z}^{m+2}$-graded decomposition
 \begin{equation}\label{eq:b1-split}
 S / I_{L_1 \# B_1}
 = \bigl(y_0 K[y_0, w] \otimes_K (S_1 / I_{L_1})\bigr)
 \;\oplus\; K[Z]
 \;\oplus\; \bigoplus_{i=1}^{m} w x_1 \cdots x_{i-1} K\bigl[w,\, Z \setminus \{x_i\}\bigr].
 \end{equation}
-Indeed, a monomial $u \in S$ with $y_0 \mid u$ avoids $(y_0 I_{L_1}, w z)$ if and only if $u / y_0$ avoids $(I_{L_1}, w z) = I_{L_1}$ (giving the first summand); a monomial with $y_0 \nmid u$ and $w \nmid u$ avoids both ideals (giving $K[Z]$); and a monomial with $y_0 \nmid u$ and $w \mid u$ avoids $(y_0 I_{L_1}, w z)$ if and only if $z \nmid u$, which holds if and only if there is a unique smallest index $i \in \{1, \dots, m\}$ with $x_i \nmid u$ (giving the $i$-th term of the final sum; this uniqueness is formalized for all $m$ in Lean as \texttt{b1\_complement\_unique\_partition}).
+Indeed, if $y_0 \mid u$, then $u \notin (y_0 I_{L_1}, w z) \iff u / y_0 \notin (I_{L_1}, w z) = I_{L_1}$; if $y_0 \nmid u$ and $w \nmid u$, then $u \notin I_{L_1 \# B_1}$; and if $y_0 \nmid u$ and $w \mid u$, then $u \notin I_{L_1 \# B_1} \iff z \nmid u$, which holds if and only if there is a unique smallest index $i \in \{1, \dots, m\}$ with $x_i \nmid u$.
+Tensoring an optimal Stanley decomposition of $S_1 / I_{L_1}$ with $y_0 K[y_0, w]$ yields Stanley spaces of dimension at least $(m + 2) - \spdim_{\mathbb{Q}}(L_1)$, while $K[Z]$ and each term of the final sum have dimension $m = (m + 2) - 2$.
+Since $\spdim_{\mathbb{Q}}(L_1) \ge 2$, we obtain $\sdepth_S(S / I_{L_1 \# B_1}) \ge (m + 2) - \spdim_{\mathbb{Q}}(L_1)$, i.e., $\spdim_{\mathbb{Q}}(L_1 \# B_1) \le \spdim_{\mathbb{Q}}(L_1)$, and equality follows from~\eqref{eq:amal-bounds}.
 
-Tensoring an optimal Stanley decomposition of $S_1 / I_{L_1}$ with $y_0 K[y_0, w]$ decomposes the first summand into Stanley spaces of dimension at least $\sdepth_{S_1}(S_1/I_{L_1}) + 2 = (m + 2) - \spdim_{\mathbb{Q}}(L_1)$.
-The term $K[Z]$ and each of the $m$ terms $w x_1 \cdots x_{i-1} K[w, Z \setminus \{x_i\}]$ are single Stanley spaces of dimension $m = (m + 2) - 2$.
-Since $\spdim_{\mathbb{Q}}(L_1) \ge 2$, we obtain
-\[
-\sdepth_S(S / I_{L_1 \# B_1})
-\ge \min\bigl((m + 2) - \spdim_{\mathbb{Q}}(L_1),\, m\bigr)
-= (m + 2) - \spdim_{\mathbb{Q}}(L_1),
-\]
-so $\spdim_{\mathbb{Q}}(L_1 \# B_1) \le \spdim_{\mathbb{Q}}(L_1)$.
-Combined with the lower bound~\eqref{eq:amal-bounds}, equality holds.
-
-For the second statement, let $L_2 \subseteq L_1$ be a finite atomistic bounded $0,1$-sublattice with $\spdim_{\mathbb{Q}}(L_2) < \spdim_{\mathbb{Q}}(L_1) \le 2$.
+For the second statement, let $L_2 \subseteq L_1$ be a finite atomistic lattice preserving meets and $\hat{0}, \hat{1}$ with $\spdim_{\mathbb{Q}}(L_2) < \spdim_{\mathbb{Q}}(L_1) \le 2$.
 If $\hat{0}_{L_1} = \hat{1}_{L_1}$, then $\spdim_{\mathbb{Q}}(L_1) = 0$ and the hypothesis is vacuous.
-Otherwise $\hat{0}_{L_1} \ne \hat{1}_{L_1}$, so $I_{L_2}$ is a nonzero proper ideal in $K[M(L_2)]$; the Stanley space containing $1$ cannot include all variables, forcing $\sdepth(K[M(L_2)]/I_{L_2}) \le |M(L_2)| - 1$ and hence $\spdim_{\mathbb{Q}}(L_2) \ge 1$.
+Otherwise $\hat{0}_{L_1} \ne \hat{1}_{L_1}$, so $I_{L_2}$ is a nonzero proper ideal in $K[M(L_2)]$; the Stanley space containing $1$ cannot include all variables, forcing $\spdim_{\mathbb{Q}}(L_2) \ge 1$.
 Thus $\spdim_{\mathbb{Q}}(L_1) = 2$ and $\spdim_{\mathbb{Q}}(L_2) = 1$.
-By HVZ, in the canonical realization $I_{L_2} \subset K[M(L_2)]$, the empty face $\emptyset \in \Delta(I_{L_2})$ lies in some face $B \in \Delta(I_{L_2})$ of cardinality at least $|M(L_2)| - 1$.
-Since $I_{L_2} \ne (0)$, we must have $M(L_2) \setminus B = \{e\}$ for a single $e \in M(L_2)$, and every generator $m_a$ ($a \in A(L_2)$) must contain $x_e$, meaning $a \nleq e$ for all $a \in A(L_2)$.
-Because $L_2$ is atomistic, this forces $e = \hat{0}_{L_2}$.
-Since $e \in M(L_2)$ has a unique upper cover, $|A(L_2)| = 1$, hence $L_2 = \{\hat{0}_{L_1}, \hat{1}_{L_1}\} \cong B_1$.
-The first statement now yields $\spdim_{\mathbb{Q}}(L_1 \# L_2) = \spdim_{\mathbb{Q}}(L_1)$.
+By HVZ~\cite[Corollary~2.5]{HVZ09}, in $I_{L_2} \subset K[M(L_2)]$ the empty face $\emptyset \in \Delta(I_{L_2})$ lies in some face $B \in \Delta(I_{L_2})$ of cardinality at least $|M(L_2)| - 1$.
+Since $I_{L_2} \ne (0)$, we have $M(L_2) \setminus B = \{e\}$ for a single $e \in M(L_2)$, and every atom $a \in A(L_2)$ satisfies $a \nleq e$.
+Because $L_2$ is atomistic, this forces $e = \hat{0}_{L_2}$; since $e \in M(L_2)$ has a unique upper cover, $|A(L_2)| = 1$ and $L_2 = \{\hat{0}_{L_1}, \hat{1}_{L_1}\} \cong B_1$.
+Notice this classification uses only that $\hat{0}_{L_1}, \hat{1}_{L_1} \in L_2$ (not join closure in $L_1$).
+Applying the first statement completes the proof.
 \end{proof}
 
-\section{Minimal Strictly Atomistic Counterexample (\texorpdfstring{$p = 3$}{p = 3})}
+\section{Strictly Atomistic Counterexample at the Minimum Value \texorpdfstring{$p = 3$}{p = 3}}
 
-We now construct the pair $(L_1^{\mathrm{ab}}, L_2^{\mathrm{ab}})$ that disproves Conjecture~8.3 at $p = 3$.
+We now construct the pair $(L_1^{\mathrm{ab}}, L_2^{\mathrm{ab}})$ that disproves Conjecture~8.3 at the minimum possible parameter $p = 3$.
 Start with the edge ideal of the complete bipartite graph $K_{2,3}$ on vertex set $\{0, 1, 2, 3, 4\}$ with bipartition $\{0, 4\} \sqcup \{1, 2, 3\}$:
 \[
 I(K_{2,3}) = (x_0 x_1,\, x_0 x_2,\, x_0 x_3,\, x_1 x_4,\, x_2 x_4,\, x_3 x_4).
@@ -224,7 +224,7 @@ L_2^{\mathrm{base}} := \{0, 13, 15, 28, 29, 30, 31\} \subseteq L_1^{\mathrm{base
 Direct inspection shows that $L_2^{\mathrm{base}}$ is a bounded $0,1$-sublattice of $L_1^{\mathrm{base}}$, but it is not atomistic because its atoms are $13 = \{0,2,3\}$ and $28 = \{2,3,4\}$, so $15 = \{0,1,2,3\}$ and $30 = \{1,2,3,4\}$ are not joins of atoms of $L_2^{\mathrm{base}}$.
 
 To make both lattices (and their amalgamation) strictly atomistic while preserving the exact sublattice and amalgamation obstruction, we attach two fresh atoms $a$ (bit $5$, value $32$) below $15$ and $b$ (bit $6$, value $64$) below $30$.
-Explicitly, define the lifting map $\iota : \{0,\dots,31\} \to \{0,\dots,127\}$ by
+Explicitly, define $\iota : \{0,\dots,31\} \to \{0,\dots,127\}$ by
 \[
 \iota(x) := x \;\mid\; (32 \text{ if } 15 \subseteq x \text{ else } 0) \;\mid\; (64 \text{ if } 30 \subseteq x \text{ else } 0),
 \]
@@ -238,7 +238,7 @@ Table~\ref{tab:summary} summarizes all structural, Stanley-depth, and homologica
 
 \begin{table}[htbp]
 \centering
-\caption{Exact invariants of the strictly atomistic counterexample $(L_1^{\mathrm{ab}}, L_2^{\mathrm{ab}})$ and the six-variable non-atomistic witness $(L_1^{\mathrm{base}}, L_2^{\mathrm{base}})$. Here $n = |M(L)|$, $s = \sdepth(S/I_L)$, $|P|$ is the number of intervals in our explicit $s$-valid HVZ partition, and $\beta^K = (\beta_1, \dots, \beta_{\pdim})$ is the torsion-free Betti vector valid over every field $K$.}
+\caption{Exact invariants of the strictly atomistic counterexample $(L_1^{\mathrm{ab}}, L_2^{\mathrm{ab}})$ and the six-variable non-atomistic witness $(L_1^{\mathrm{base}}, L_2^{\mathrm{base}})$. Here $n = |M(L)|$, $s = \sdepth(S/I_L)$, $|P|$ is the number of intervals in our explicit $s$-valid HVZ partition, and $\beta^K = (\beta_1, \dots, \beta_{\pdim})$ is the torsion-free vector of total Betti numbers valid over every field $K$.}
 \label{tab:summary}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -287,7 +287,8 @@ I_{L_2^{\mathrm{ab}}} = (x_{1}x_{3}x_{4}, x_{1}x_{2}x_{3}, x_{0}x_{3}x_{4}, x_{0
 I_{L_1^{\mathrm{ab}}} = (x_{2}x_{3}x_{5}x_{6}, x_{1}x_{3}x_{5}x_{6}, x_{0}x_{3}x_{5}x_{6}, x_{2}x_{3}x_{4}x_{5},\\
 x_{1}x_{3}x_{4}x_{5}, x_{0}x_{3}x_{4}x_{5}, x_{0}x_{1}x_{2}x_{5}x_{6}, x_{0}x_{1}x_{2}x_{3}x_{4}).
 \end{multline*}
-\item $L_A^{\mathrm{ab}} = L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ ($n = 8$):\\ $M = \{23, 27, 127, 157, 160, 175, 192, 222\}$, $A = \{3, 5, 9, 18, 20, 24, 32, 64, 128\}$,
+\item $L_A^{\mathrm{ab}} = L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ ($n = 8$):\\
+$M = \{23, 27, 127, 157, 160, 175, 192, 222\}$, $A = \{3, 5, 9, 18, 20, 24, 32, 64, 128\}$,
 \begin{multline*}
 I_{L_A^{\mathrm{ab}}} = (x_{3}x_{4}x_{6}x_{7}, x_{1}x_{4}x_{6}x_{7}, x_{0}x_{4}x_{6}x_{7}, x_{3}x_{4}x_{5}x_{6},\\
 x_{1}x_{4}x_{5}x_{6}, x_{0}x_{4}x_{5}x_{6}, x_{0}x_{1}x_{3}x_{6}x_{7}, x_{0}x_{1}x_{3}x_{4}x_{5}, x_{0}x_{1}x_{2}).
@@ -295,7 +296,7 @@ x_{1}x_{4}x_{5}x_{6}, x_{0}x_{4}x_{5}x_{6}, x_{0}x_{1}x_{3}x_{6}x_{7}, x_{0}x_{1
 \end{itemize}
 
 \begin{theorem}\label{thm:base-ce}
-The pair $L_2^{\mathrm{ab}} \subseteq L_1^{\mathrm{ab}}$ consists of finite atomistic lattices such that $L_2^{\mathrm{ab}}$ is a bounded $0,1$-sublattice of $L_1^{\mathrm{ab}}$, their amalgamation $L_A^{\mathrm{ab}} \cong L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ is a finite atomistic lattice, and
+The pair $L_2^{\mathrm{ab}} \subseteq L_1^{\mathrm{ab}}$ consists of finite atomistic lattices such that $L_2^{\mathrm{ab}}$ is a bounded meet-and-join-closed $0,1$-sublattice of $L_1^{\mathrm{ab}}$, their amalgamation $L_A^{\mathrm{ab}} \cong L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ is a finite atomistic lattice, and
 \[
 \spdim_{\mathbb{Q}}(L_2^{\mathrm{ab}}) = 2,
 \qquad
@@ -307,25 +308,29 @@ In particular, Katth\"an's Conjecture~8.3 is false.
 \end{theorem}
 
 \begin{proof}
-\sloppy\textbf{1. Lattice, sublattice, and amalgamation structure.}
-By exact finite verification (both in \texttt{scripts/verify\_zero\_float.py} and in Lean as \texttt{L1\_ab\_is\_lattice}, \texttt{L2\_ab\_is\_lattice}, \texttt{LA\_ab\_is\_lattice}, \texttt{L1\_ab\_is\_atomistic}, \texttt{L2\_ab\_is\_atomistic}, \texttt{LA\_ab\_is\_atomistic}, \texttt{L2\_ab\_bounded\_sublattice}, and \texttt{LA\_ab\_is\_amalgamation}), $L_1^{\mathrm{ab}}$, $L_2^{\mathrm{ab}}$, and $L_A^{\mathrm{ab}}$ are finite atomistic lattices of cardinalities $24$, $9$, and $33$; $L_2^{\mathrm{ab}}$ is a bounded $0,1$-sublattice of $L_1^{\mathrm{ab}}$ (containing $0$ and $127$ and closed under both meet and join in $L_1^{\mathrm{ab}}$); and $L_A^{\mathrm{ab}}$ is order-isomorphic to $L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$.
-The canonical generator lists match those displayed above (verified in Python and in Lean as \texttt{L1\_ab\_canonical\_gens}, \texttt{L2\_ab\_canonical\_gens}, and \texttt{LA\_ab\_canonical\_gens}), and Python additionally verifies the order isomorphism $\varphi(L) = L_{I_L}$ of Lemma~\ref{lem:canon} for each lattice.
+\sloppy
+\textbf{1. Lattice, sublattice, and amalgamation structure.}
+Exact finite verification of the explicit element sets (recorded in \texttt{scripts/verify\_zero\_float.py} and as Boolean predicate theorems in Lean: \texttt{L1\_ab\_is\_lattice}, \texttt{L2\_ab\_is\_lattice}, \texttt{LA\_ab\_is\_lattice}, \texttt{L1\_ab\_is\_atomistic}, \texttt{L2\_ab\_is\_atomistic}, \texttt{LA\_ab\_is\_atomistic}, \texttt{L2\_ab\_bounded\_sublattice}, and \texttt{LA\_ab\_is\_amalgamation}) shows that $L_1^{\mathrm{ab}}$, $L_2^{\mathrm{ab}}$, and $L_A^{\mathrm{ab}}$ are finite atomistic lattices of cardinalities $24$, $9$, and $33$; that $L_2^{\mathrm{ab}}$ is a bounded $0,1$-sublattice of $L_1^{\mathrm{ab}}$ (containing $0$ and $127$ and closed under both meet and join in $L_1^{\mathrm{ab}}$); and that $L_A^{\mathrm{ab}}$ is order-isomorphic to $L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$.
+The canonical generator lists match those displayed above (and match \texttt{L1\_ab\_canonical\_gens}, \texttt{L2\_ab\_canonical\_gens}, and \texttt{LA\_ab\_canonical\_gens} in Lean), and \texttt{scripts/verify\_zero\_float.py} additionally checks the order isomorphism $\varphi(L) = L_{I_L}$ of Lemma~\ref{lem:canon} for each lattice.
+\fussy
 
 \medskip
-\noindent\fussy\textbf{2. Exact value $\spdim_{\mathbb{Q}}(L_2^{\mathrm{ab}}) = 2$.}
-The $6$-interval partition of $\Delta(I_{L_2^{\mathrm{ab}}})$ (in Appendix~\ref{app:partitions}) is $3$-valid (verified in Python and in Lean as \texttt{L2\_ab\_sdepth\_ge\_3}), giving $\sdepth(S_2/I_{L_2^{\mathrm{ab}}}) \ge 3$ and hence $\spdim_{\mathbb{Q}}(L_2^{\mathrm{ab}}) \le 5 - 3 = 2$.
-Conversely, no face of $\Delta(I_{L_2^{\mathrm{ab}}})$ has cardinality at least $4$ (verified in Python and in Lean as \texttt{L2\_ab\_no\_sdepth\_4}), so $\sdepth(S_2/I_{L_2^{\mathrm{ab}}}) \le 3$ and $\spdim_{\mathbb{Q}}(L_2^{\mathrm{ab}}) = 2$.
+\noindent\textbf{2. Exact value $\spdim_{\mathbb{Q}}(L_2^{\mathrm{ab}}) = 2$.}
+Appendix~\ref{app:partitions} prints an explicit $6$-interval partition of $\Delta(I_{L_2^{\mathrm{ab}}})$ that is $3$-valid (independently checkable directly from the six printed intervals; also checked by \texttt{scripts/verify\_zero\_float.py} and by the Lean Boolean predicate \texttt{L2\_ab\_sdepth\_ge\_3}).
+By HVZ~\cite[Corollary~2.5]{HVZ09}, $\sdepth(S_2/I_{L_2^{\mathrm{ab}}}) \ge 3$ and hence $\spdim_{\mathbb{Q}}(L_2^{\mathrm{ab}}) \le 5 - 3 = 2$.
+Conversely, no face of $\Delta(I_{L_2^{\mathrm{ab}}})$ has cardinality at least $4$ (formalized in Lean as \texttt{L2\_ab\_no\_sdepth\_4}), so $\sdepth(S_2/I_{L_2^{\mathrm{ab}}}) \le 3$ and $\spdim_{\mathbb{Q}}(L_2^{\mathrm{ab}}) = 2$.
 
 \medskip
 \noindent\textbf{3. Exact value $\spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}}) = 3$.}
-The $26$-interval partition of $\Delta(I_{L_1^{\mathrm{ab}}})$ (in Appendix~\ref{app:partitions}) is $4$-valid (verified in Python and in Lean as \texttt{L1\_ab\_sdepth\_ge\_4}), giving $\sdepth(S_1/I_{L_1^{\mathrm{ab}}}) \ge 4$ and hence $\spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}}) \le 7 - 4 = 3$.
-Conversely, the face $\{3, 4, 5\} \in \Delta(I_{L_1^{\mathrm{ab}}})$ (bitmask $56$) is contained in no face of $\Delta(I_{L_1^{\mathrm{ab}}})$ of cardinality at least $5$ (verified in Python and in Lean as \texttt{L1\_ab\_no\_sdepth\_5}), so $\sdepth(S_1/I_{L_1^{\mathrm{ab}}}) \le 4$ and $\spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}}) = 3$.
+Appendix~\ref{app:partitions} prints an explicit $26$-interval $4$-valid partition of $\Delta(I_{L_1^{\mathrm{ab}}})$ (also checked by \texttt{scripts/verify\_zero\_float.py} and by the Lean Boolean predicate \texttt{L1\_ab\_sdepth\_ge\_4}).
+By HVZ~\cite[Corollary~2.5]{HVZ09}, $\sdepth(S_1/I_{L_1^{\mathrm{ab}}}) \ge 4$ and hence $\spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}}) \le 7 - 4 = 3$.
+Conversely, the face $\{3, 4, 5\} \in \Delta(I_{L_1^{\mathrm{ab}}})$ (bitmask $56$) lies in no face of $\Delta(I_{L_1^{\mathrm{ab}}})$ of cardinality at least $5$ (formalized in Lean as \texttt{L1\_ab\_no\_sdepth\_5}), so $\sdepth(S_1/I_{L_1^{\mathrm{ab}}}) \le 4$ and $\spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}}) = 3$.
 
 \medskip
 \noindent\textbf{4. Exact value $\spdim_{\mathbb{Q}}(L_A^{\mathrm{ab}}) = 4$.}
-By~\eqref{eq:amal-bounds} we already have $\spdim_{\mathbb{Q}}(L_A^{\mathrm{ab}}) \le 3 + 1 = 4$; in addition, Appendix~\ref{app:partitions} exhibits an explicit $36$-interval $4$-valid HVZ partition of $\Delta(I_{L_A^{\mathrm{ab}}})$ (verified in Python and in Lean as \texttt{LA\_ab\_sdepth\_ge\_4}), confirming $\sdepth(S_A/I_{L_A^{\mathrm{ab}}}) \ge 4$.
+By~\eqref{eq:amal-bounds} we already have $\spdim_{\mathbb{Q}}(L_A^{\mathrm{ab}}) \le 3 + 1 = 4$; in addition, Appendix~\ref{app:partitions} prints an explicit $36$-interval $4$-valid partition of $\Delta(I_{L_A^{\mathrm{ab}}})$ (checked by \texttt{scripts/verify\_zero\_float.py} and by the Lean Boolean predicate \texttt{LA\_ab\_sdepth\_ge\_4}), confirming $\sdepth(S_A/I_{L_A^{\mathrm{ab}}}) \ge 4$.
 
-To prove $\sdepth(S_A/I_{L_A^{\mathrm{ab}}}) \le 4$, suppose for the sake of contradiction that $\Delta(I_{L_A^{\mathrm{ab}}})$ admits a $5$-valid HVZ partition $\mathcal{P}$.
+To prove $\sdepth(S_A/I_{L_A^{\mathrm{ab}}}) \le 4$, suppose for contradiction that $\Delta(I_{L_A^{\mathrm{ab}}})$ admits a $5$-valid HVZ partition $\mathcal{P}$.
 Define the four $5$-element faces
 \[
 B := \{2,4,5,6,7\}, \quad
@@ -334,7 +339,7 @@ G_1 := \{0,2,3,4,6\}, \quad
 G_2 := \{1,2,3,4,6\},
 \]
 and the five core faces $\{4,5,6\}, \{4,6,7\}, \{1,4,6\}, \{0,2,4,6\}, \{3,4,6\} \in \Delta(I_{L_A^{\mathrm{ab}}})$.
-From the generators of $I_{L_A^{\mathrm{ab}}}$ (verified exhaustively over all $2^8 = 256$ subsets in Python and in Lean as \texttt{la\_ab\_sup\_f456}, \texttt{la\_ab\_sup\_f467}, \texttt{la\_ab\_sup\_f0246}, \texttt{la\_ab\_sup\_f146}, and \texttt{la\_ab\_sup\_f346}), every face $F \in \Delta(I_{L_A^{\mathrm{ab}}})$ of cardinality $|F| \ge 5$ containing one of these five faces must satisfy:
+Checking directly against the nine generators of $I_{L_A^{\mathrm{ab}}}$ (also formalized in Lean as \texttt{la\_ab\_sup\_f456}, \texttt{la\_ab\_sup\_f467}, \texttt{la\_ab\_sup\_f0246}, \texttt{la\_ab\_sup\_f146}, and \texttt{la\_ab\_sup\_f346}), every face $F \in \Delta(I_{L_A^{\mathrm{ab}}})$ of cardinality $|F| \ge 5$ containing one of these five faces must satisfy:
 \begin{center}
 \begin{tabular}{ll}
 \toprule
@@ -348,7 +353,7 @@ $\{3,4,6\}$ & $\{G_0, G_1, G_2\}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-We now deduce a contradiction in six steps (formalized verbatim in Lean as \texttt{LA\_ab\_no\_sdepth\_5}):
+We now deduce a contradiction in six steps (formalized in Lean as \texttt{LA\_ab\_no\_sdepth\_5}):
 \begin{enumerate}
 \item Let $[A_0, F_0] \in \mathcal{P}$ be the unique interval covering $\{4,5,6\}$. Then $F_0 = B$ and $A_0 \subseteq \{4,5,6\} \subseteq \{4,5,6,7\} \subseteq B$, so $\{4,5,6,7\} \in [A_0, F_0]$.
 \item Let $[A_0', F_0'] \in \mathcal{P}$ be the unique interval covering $\{4,6,7\}$. Then $F_0' = B$ and $A_0' \subseteq \{4,6,7\} \subseteq \{4,5,6,7\} \subseteq B$, so $\{4,5,6,7\} \in [A_0', F_0']$.
@@ -366,12 +371,23 @@ In all three cases disjointness of $\mathcal{P}$ is contradicted.
 Therefore $\sdepth(S_A/I_{L_A^{\mathrm{ab}}}) = 4$ and $\spdim_{\mathbb{Q}}(L_A^{\mathrm{ab}}) = 8 - 4 = 4$.
 \end{proof}
 
+\begin{remark}[Strictly smaller cardinality counterexample]\label{rem:smaller}
+Theorem~\ref{thm:base-ce} establishes minimality in the parameter $p = \spdim_{\mathbb{Q}}(L_1)$, not in lattice cardinality.
+Setting
+\[
+X := L_1^{\mathrm{ab}} \setminus \{32\}, \qquad
+Y := (L_2^{\mathrm{ab}} \setminus \{32\}) \cup \{3\} = \{0, 3, 13, 28, 29, 47, 64, 94, 127\}
+\]
+yields a strictly smaller pair of finite atomistic lattices (with $Y$ a bounded meet-and-join-closed $0,1$-sublattice of $X$ and $X \# Y$ finite atomistic) of cardinalities $|Y| = 9$, $|X| = 23$, and $|X \# Y| = 32$.
+Exact verification in \texttt{scripts/verify\_zero\_float.py} confirms the lattice, atomistic, bounded $0,1$-sublattice, and amalgamation properties as well as the order isomorphism $Y \cong L_2^{\mathrm{ab}}$ (replacing $32$ by $3$), giving $\spdim_{\mathbb{Q}}(Y) = 2 < \spdim_{\mathbb{Q}}(X) = 3 < \spdim_{\mathbb{Q}}(X \# Y) = 4$.
+\end{remark}
+
 \section{Unconditional Disproof for Every Dimension \texorpdfstring{$p \ge 3$}{p >= 3}}
 
 \begin{theorem}\label{thm:all-p}
 For every integer $p \ge 3$, let $d := p - 3 \ge 0$ and let $B_d = 2^{\{0,\dots,d-1\}}$ be the Boolean lattice of rank $d$.
 Define $L_1^{(p)} := L_1^{\mathrm{ab}} \times B_d$ and $L_2^{(p)} := L_2^{\mathrm{ab}} \times B_d$ (with the componentwise order).
-Then $L_1^{(p)}$, $L_2^{(p)}$, and $L_1^{(p)} \# L_2^{(p)} \cong (L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}) \times B_d$ are all finite atomistic lattices, $L_2^{(p)}$ is a bounded $0,1$-sublattice of $L_1^{(p)}$, and
+Then $L_1^{(p)}$, $L_2^{(p)}$, and $L_1^{(p)} \# L_2^{(p)} \cong (L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}) \times B_d$ are all finite atomistic lattices, $L_2^{(p)}$ is a bounded meet-and-join-closed $0,1$-sublattice of $L_1^{(p)}$, and
 \[
 \spdim_{\mathbb{Q}}(L_2^{(p)}) = p - 1
 \;<\;
@@ -391,23 +407,13 @@ Furthermore, the bijection $((x, T), i) \mapsto ((x, i), T)$ defines an exact or
 \]
 (formalized in Lean as \texttt{amalProd\_left\_inv}, \texttt{amalProd\_right\_inv}, and \texttt{amalProd\_order\_iff}).
 
-It remains to verify the exact shift $\spdim_{\mathbb{Q}}(L \times B_d) = \spdim_{\mathbb{Q}}(L) + d$ for every finite atomistic lattice $L$ with $|L| \ge 2$ and every $d \ge 1$.
-In $L \times B_d$, an element $(x, T)$ has a unique upper cover if and only if either $x \in M(L)$ and $T = [d]$ (unique cover $(c_x, [d])$, where $c_x$ is the unique cover of $x$ in $L$), or $x = \hat{1}_L$ and $T = [d] \setminus \{j\}$ for some $j \in [d]$ (unique cover $(\hat{1}_L, [d])$); if $x < \hat{1}_L$ and $T \subsetneq [d]$, then $(x, T)$ has at least one cover in each factor and is not meet-irreducible.
-Let $y_0, \dots, y_{d-1}$ be the variables corresponding to $(\hat{1}_L, [d] \setminus \{j\})$, and let $S = K[M(L)]$.
-By Lemma~\ref{lem:canon}, the canonical ideal of $L \times B_d$ in $S[y_0, \dots, y_{d-1}]$ is
-\[
-I_{L \times B_d} = I_L + (y_0, \dots, y_{d-1}),
-\]
-because each atom $(a, \emptyset)$ lies below every $(\hat{1}_L, [d] \setminus \{j\})$ and has generator $m_a^L$, while each atom $(\hat{0}_L, \{j\})$ lies below every $(e, [d])$ and every $(\hat{1}_L, [d] \setminus \{k\})$ with $k \ne j$, giving generator $y_j$.
-Every monomial outside $I_{L \times B_d}$ has degree $0$ in every $y_j$, so no Stanley space of $S[y_0, \dots, y_{d-1}] / I_{L \times B_d}$ can contain any $y_j$ among its free variables.
-Hence Stanley decompositions of $S[y_0, \dots, y_{d-1}] / I_{L \times B_d}$ correspond bijectively (preserving all variable subsets) to Stanley decompositions of $S / I_L$, giving $\sdepth(S[y_0, \dots, y_{d-1}] / I_{L \times B_d}) = \sdepth(S / I_L)$ and thus
-\[
-\spdim_{\mathbb{Q}}(L \times B_d) = (|M(L)| + d) - \sdepth(S / I_L) = \spdim_{\mathbb{Q}}(L) + d.
-\]
-Applying this to $L_2^{\mathrm{ab}}$, $L_1^{\mathrm{ab}}$, and $L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ completes the proof.
+For the shift $\spdim_{\mathbb{Q}}(L \times B_d) = \spdim_{\mathbb{Q}}(L) + d$, note that the rank-one case $\spdim_{\mathbb{Q}}(L \times B_1) = \spdim_{\mathbb{Q}}(L) + 1$ (since $L \times B_1 = L \# L$) is already established in the proof of Katth\"an's Lemma~6.3~\cite{Katthan15}.
+Iterating $d$ times yields $\spdim_{\mathbb{Q}}(L \times B_d) = \spdim_{\mathbb{Q}}(L) + d$.
+Explicitly, in the canonical realization of Lemma~\ref{lem:canon}, the meet-irreducible elements of $L \times B_d$ are $\{(e, [d]) : e \in M(L)\} \sqcup \{(\hat{1}_L, [d] \setminus \{j\}) : 0 \le j < d\}$, giving $I_{L \times B_d} = I_L + (y_0, \dots, y_{d-1})$ in $S[y_0, \dots, y_{d-1}]$; no Stanley space of the quotient can contain any $y_j$ as a free variable, so $\sdepth$ is unchanged while the ambient variable count increases by $d$.
+Applying this shift to $L_2^{\mathrm{ab}}$, $L_1^{\mathrm{ab}}$, and $L_1^{\mathrm{ab}} \# L_2^{\mathrm{ab}}$ completes the proof.
 \end{proof}
 
-\section{Six-Variable Non-Atomistic Witness and Homological Context}
+\section{Six-Variable Non-Atomistic Witness, Link Reduction, and Homological Context}
 
 \begin{proposition}\label{prop:base-nonatom}
 For the underlying pair $L_2^{\mathrm{base}} \subseteq L_1^{\mathrm{base}}$ (where $L_2^{\mathrm{base}}$ is a non-atomistic bounded $0,1$-sublattice of $L_1^{\mathrm{base}} = L_{I(K_{2,3})}$ and $L_A^{\mathrm{base}} := L_1^{\mathrm{base}} \# L_2^{\mathrm{base}}$ is finite atomistic on six variables), we have
@@ -421,13 +427,13 @@ For the underlying pair $L_2^{\mathrm{base}} \subseteq L_1^{\mathrm{base}}$ (whe
 \end{proposition}
 
 \begin{proof}
-The exact generators are $I_{L_2^{\mathrm{base}}} = (x_{2}, x_{0})$ in $n = 3$ variables (whose $\lcm$-lattice is $\{0, 1, 4, 5\} \cong B_2 = (L_2^{\mathrm{base}})^{\mathrm{Atom}}$, giving $\spdim_{\mathbb{Q}} = 2$), $I_{L_1^{\mathrm{base}}} = (x_{3}x_{4}, x_{2}x_{4}, x_{1}x_{4}, x_{0}x_{3}, x_{0}x_{2}, x_{0}x_{1})$ in $n = 5$ variables, and $I_{L_A^{\mathrm{base}}} = (x_{4}x_{5}, x_{1}x_{5}, x_{0}x_{5}, x_{3}x_{4}, x_{1}x_{3}, x_{0}x_{3}, x_{0}x_{1}x_{2})$ in $n = 6$ variables.
+The canonical ideals (Lemma~\ref{lem:canon}) are $I_{L_2^{\mathrm{base}}} = (x_{2}, x_{0})$ in $n = 3$ variables (whose $\lcm$-lattice is $\{0, 1, 4, 5\} \cong B_2 \cong (L_2^{\mathrm{base}})^{\mathrm{Atom}} = \{0, 13, 28, 29\}$, giving $\spdim_{\mathbb{Q}} = 2$), $I_{L_1^{\mathrm{base}}} = (x_{3}x_{4}, x_{2}x_{4}, x_{1}x_{4}, x_{0}x_{3}, x_{0}x_{2}, x_{0}x_{1})$ in $n = 5$ variables, and $I_{L_A^{\mathrm{base}}} = (x_{4}x_{5}, x_{1}x_{5}, x_{0}x_{5}, x_{3}x_{4}, x_{1}x_{3}, x_{0}x_{3}, x_{0}x_{1}x_{2})$ in $n = 6$ variables.
 Appendix~\ref{app:partitions} lists the explicit valid HVZ partitions giving $\sdepth \ge 1, 2, 2$ respectively (and the upper bounds $\sdepth(L_2^{\mathrm{base}}) \le 1$, $\sdepth(L_1^{\mathrm{base}}) \le 2$ follow from maximal face sizes).
 To show $\sdepth(S/I_{L_A^{\mathrm{base}}}) \le 2$, observe that $\Delta(I_{L_A^{\mathrm{base}}})$ has exactly four facets, all of cardinality $3$:
 \[
 F_0 = \{0,1,4\}, \quad F_1 = \{0,2,4\}, \quad F_2 = \{1,2,4\}, \quad F_3 = \{2,3,5\}.
 \]
-Suppose $\mathcal{P}$ is a $3$-valid HVZ partition of $\Delta(I_{L_A^{\mathrm{base}}})$ (formalized verbatim in Lean as \texttt{LA\_base\_no\_sdepth\_3}).
+Suppose $\mathcal{P}$ is a $3$-valid HVZ partition of $\Delta(I_{L_A^{\mathrm{base}}})$ (formalized in Lean as \texttt{LA\_base\_no\_sdepth\_3}).
 \begin{enumerate}
 \item The singletons $\{3\}$ and $\{5\}$ each lie only in $F_3$. Their covering intervals $[A, F_3]$ and $[A', F_3]$ both contain $\{3,5\}$ (since $A \subseteq \{3\}$ and $A' \subseteq \{5\}$), so by disjointness they coincide, forcing $A \subseteq \{3\} \cap \{5\} = \emptyset$. Thus $[\emptyset, F_3] \in \mathcal{P}$, covering $\emptyset$.
 \item The singleton $\{4\}$ lies only in $F_0, F_1, F_2$. Its covering interval $[A_4, F_i]$ satisfies $A_4 \subseteq \{4\}$ and cannot contain $\emptyset$ (already covered by $[\emptyset, F_3]$), so $A_4 = \{4\}$. Hence $F_i \in [A_4, F_i]$.
@@ -436,11 +442,26 @@ Suppose $\mathcal{P}$ is a $3$-valid HVZ partition of $\Delta(I_{L_A^{\mathrm{ba
 Thus $\sdepth(S/I_{L_A^{\mathrm{base}}}) = 2$ and $\spdim_{\mathbb{Q}}(L_A^{\mathrm{base}}) = 6 - 2 = 4$.
 \end{proof}
 
-\begin{remark}[Homological context and projective-dimension gap]
-Exact Smith normal form computation of the reduced homology of every open interval $(\hat{0}, x)$ over $\mathbb{Z}$ (in \texttt{scripts/verify\_zero\_float.py}) returns zero torsion in all six lattices.
-By the universal coefficient theorem, the graded Betti numbers in Table~\ref{tab:summary} hold over every field $K$, satisfy Katth\"an's identity $\beta_i(L_1 \# L_2) = \beta_i(L_1) + \beta_{i-1}(L_2)$, and yield $\pdim_K(L_1^{\mathrm{ab}}) = 4$, $\pdim_K(L_2^{\mathrm{ab}}) = 2$, and $\pdim_K(L_A^{\mathrm{ab}}) = 4$.
-In our counterexample, the amalgamation does not violate the Stanley inequality $\spdim_{\mathbb{Q}} \le \pdim_K$ (indeed $\spdim_{\mathbb{Q}}(L_A^{\mathrm{ab}}) = 4 = \pdim_K(L_A^{\mathrm{ab}})$); rather, it closes the strict gap $\pdim_K(L_1^{\mathrm{ab}}) - \spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}}) = 1$.
-As noted immediately after Conjecture~8.3 in~\cite{Katthan15}, the specialized subcase where all lattices are maximal (corresponding to simplicial spanning trees of skeletons of a simplex) is distinct; our counterexamples are not maximal lattices ($\beta_2, \beta_3, \beta_4$ are simultaneously nonzero).
+\begin{remark}[Link reduction between the two obstructions]
+The six-step proof of Theorem~\ref{thm:base-ce} can also be obtained directly from Proposition~\ref{prop:base-nonatom} by taking the link of $H = \{4,6\}$ in $\Delta(I_{L_A^{\mathrm{ab}}})$.
+Deleting variables $4$ and $6$ from the nine generators of $I_{L_A^{\mathrm{ab}}}$ and keeping minimal supports gives
+\[
+(x_0 x_1 x_2,\, x_0 x_5,\, x_1 x_5,\, x_3 x_5,\, x_0 x_7,\, x_1 x_7,\, x_3 x_7),
+\]
+which under the relabeling $3 \mapsto 4$, $5 \mapsto 3$, $7 \mapsto 5$ is precisely $I_{L_A^{\mathrm{base}}}$ (checked in \texttt{scripts/verify\_zero\_float.py}).
+Any $5$-valid HVZ partition of $\Delta(I_{L_A^{\mathrm{ab}}})$ induces a $3$-valid HVZ partition of $\link_{\Delta(I_{L_A^{\mathrm{ab}}})}(H)$ by retaining intervals $[A, B]$ with $H \subseteq B$ and replacing them with $[A \setminus H, B \setminus H]$, contradicting Proposition~\ref{prop:base-nonatom}.
+\end{remark}
+
+\begin{remark}[Homological context, maximality, and projective-dimension gap]
+By the $\lcm$-lattice homology formula of Gasharov, Peeva, and Welker~\cite[Theorem~2.1]{GPW99}, the total Betti number $\beta_i^K(S/I_L)$ over a field $K$ equals $\sum_{x \in L \setminus \{\hat{0}\}} \dim_K \widetilde{H}_{i-2}((\hat{0}, x); K)$.
+Exact integral boundary elimination / Smith normal form computation of $\widetilde{H}_* ((\hat{0}, x); \mathbb{Z})$ for every open interval $(\hat{0}, x)$ across all six lattices (in \texttt{scripts/verify\_zero\_float.py}) returns zero torsion.
+Combining Gasharov-Peeva-Welker~\cite[Theorem~2.1]{GPW99} with the universal coefficient theorem yields the total Betti vectors in Table~\ref{tab:summary} over every field $K$, confirms Katth\"an's identity $\beta_i(L_1 \# L_2) = \beta_i(L_1) + \beta_{i-1}(L_2)$ (Theorem~5.6 of arXiv:1410.3666v2), and gives $\pdim_K(L_1^{\mathrm{ab}}) = 4$, $\pdim_K(L_2^{\mathrm{ab}}) = 2$, and $\pdim_K(L_A^{\mathrm{ab}}) = 4$.
+
+In our counterexample, the amalgamation closes the strict gap $\pdim_K(L_1^{\mathrm{ab}}) - \spdim_{\mathbb{Q}}(L_1^{\mathrm{ab}}) = 1$ (attaining $\spdim_{\mathbb{Q}}(L_A^{\mathrm{ab}}) = 4 = \pdim_K(L_A^{\mathrm{ab}})$).
+By Katth\"an's Corollary~4.4~\cite{Katthan15}, any maximal lattice with $k$ atoms and projective dimension $p$ satisfies $\beta_i = \binom{k}{i}$ for $0 \le i < p$ and $\beta_p = \binom{k-1}{p-1}$.
+Since $L_1^{\mathrm{ab}}$ ($k = 8$, $\pdim = 4$) has $\beta_2 = 11 \ne \binom{8}{2} = 28$ and $L_A^{\mathrm{ab}}$ ($k = 9$, $\pdim = 4$) has $\beta_2 = 15 \ne \binom{9}{2} = 36$, neither $L_1^{\mathrm{ab}}$ nor $L_A^{\mathrm{ab}}$ is a maximal lattice.
+(We make no non-maximality claim for $L_2^{\mathrm{ab}}$, whose vector $\beta = (4, 3)$ matches the numerical values $\binom{4}{1} = 4$, $\binom{3}{1} = 3$.)
+Thus the specialized subcase of Conjecture~8.3 for maximal lattices remains distinct and untouched by our counterexamples.
 \end{remark}
 
 \appendix
@@ -448,20 +469,26 @@ As noted immediately after Conjecture~8.3 in~\cite{Katthan15}, the specialized s
 \section{Verification Artifacts and Scope Summary}\label{app:verif}
 \sloppy
 
-To separate analytical deductions from finite machine checks with complete precision:
+All mathematical certificates required to verify the disproof (the canonical ideals, all $79$ HVZ intervals in Appendix~\ref{app:partitions}, the five facet-superset characterizations, the four base facets, the six-step and three-step proofs, the link reduction, and the Boolean shift) are printed directly in this manuscript and are independently checkable without external software.
+Supplementary machine-checkable artifacts are hosted in the public MIT repository:
+\begin{center}
+\url{https://github.com/lluiseriksson/katthan-amalgamation-resolution}
+\end{center}
+To separate analytical proofs from repository execution artifacts with complete precision:
 \begin{itemize}
-\item \textbf{Purely analytical proofs:} Lemma~\ref{lem:canon} (canonical realization), Theorem~\ref{thm:positive} (all $L_1$ with $\spdim_{\mathbb{Q}}(L_1) \ge 2$ and $L_2 \cong B_1$, plus $p \le 2$), the six-step contradiction in Theorem~\ref{thm:base-ce} (given the five facet-superset lists), Theorem~\ref{thm:all-p} (Cartesian-product shift for all $p \ge 3$), and the three-step contradiction in Proposition~\ref{prop:base-nonatom} (given the four facets of $\Delta(I_{L_A^{\mathrm{base}}})$).
-\item \textbf{Exact zero-float Python (\texttt{scripts/verify\_zero\_float.py}):} Audited by \texttt{scripts/check\_ast.py} to have $(0, 0, 0)$ occurrences of float literals, float/complex calls, and true-division operators. Verifies all six lattice axioms, atomisticity (and non-atomisticity of $L_2^{\mathrm{base}}$), bounded $0,1$-sublattice closure, amalgamation set and order relations, meet-irreducible lists, atom lists, canonical generator lists, $\lcm$-lattice isomorphisms (with $L_2^{\mathrm{base}}$ matching $\{0,1,4,5\} \cong B_2$), exact HVZ partitions, $f$-vectors, facet-superset characterizations, exact $\mathbb{Z}$-homology Smith normal form Betti numbers (zero torsion), the $B_1$ complement partition for $m = 1, \dots, 6$, and the product-shift structure for $d = 0, 1, 2$ on the base pair.
-\item \textbf{High-precision numerical cross-check (\texttt{scripts/hp\_check.py}):} Evaluates the Hilbert series $H_{S/I}(t)$ at $t \in \{1/3, 1/5, 1/7\}$ from both the $f$-vector and the HVZ partition at $50$ decimal digits using \texttt{mpmath}, obtaining maximum discrepancy $8.55285 \times 10^{-50}$ across all $18$ evaluations. This is a numerical cross-check only and does not constitute a proof of exactness.
-\item \textbf{Pytest suite (\texttt{tests/test\_katthan\_amalgamation.py}):} $6/6$ tests pass under \texttt{pytest -W error}.
-\item \textbf{Pure-\texttt{Init} Lean~4.36.0 (\texttt{lean/}):} Compiles with \texttt{-DwarningAsError=true} (zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}), and \texttt{lake env leanchecker --fresh KatthanAmalgamation} exits with code $0$.
-Table~\ref{tab:axioms} lists all $57$ declarations audited by \texttt{lean/AuditAxioms.lean} verbatim, grouped by exact axiom dependency.
-Note what the Lean suite does \emph{not} formalize: it does not formalize the HVZ theorem itself, the $\lcm$-lattice invariance theorem~\cite{IKM17}, the Smith normal form homology computation, the equivalence between \texttt{checkHVZPartBool}/\texttt{checkHVZPart256} and the \texttt{HVZPartition} structure, or the algebraic bridge from \texttt{b1\_complement\_unique\_partition} and \texttt{amalProd\_order\_iff} to polynomial-ring Stanley decompositions; those bridges are proved analytically in Sections~2, 3, and~5.
+\item \textbf{Purely analytical proofs:} Lemma~\ref{lem:canon} (recalling Phan~\cite{Phan05}), Theorem~\ref{thm:positive} (both via Katth\"an's Lemma~6.4 and via~\eqref{eq:b1-split}), the six-step contradiction in Theorem~\ref{thm:base-ce} (given the five facet-superset rows), Theorem~\ref{thm:all-p} (iterating Katth\"an's rank-one shift), the three-step contradiction in Proposition~\ref{prop:base-nonatom} (given the four base facets), and the link reduction remark.
+\item \textbf{Exact zero-float Python (\texttt{scripts/verify\_zero\_float.py}):} Audited by \texttt{scripts/check\_ast.py} for syntactic absence of float literals, float/complex calls, and true-division operators (counts $(0,0,0)$ in that script only; this syntactic audit does not inspect transitive internals of imported libraries such as \texttt{sympy}). Checks all six lattice structures, atomisticity (and non-atomisticity of $L_2^{\mathrm{base}}$), bounded $0,1$-sublattice closure, amalgamation set and order relations, meet-irreducible/atom/generator lists, $\lcm$-lattice isomorphisms (with $L_2^{\mathrm{base}}$ matching $\{0,1,4,5\} \cong B_2$), exact HVZ partitions, $f$-vectors, facet-superset characterizations, $\mathbb{Z}$-homology Smith normal form Betti numbers (zero torsion), the $B_1$ complement partition for $m = 1, \dots, 6$, the product-shift structure for $d = 0, 1, 2$ on the base pair, the strictly smaller pair $(X, Y)$ of Remark~\ref{rem:smaller}, and the link reduction.
+\item \textbf{High-precision numerical cross-check (\texttt{scripts/hp\_check.py}):} Evaluates the Hilbert series $H_{S/I}(t)$ at $t \in \{1/3, 1/5, 1/7\}$ from both the $f$-vector and the HVZ partition at $50$ decimal digits using \texttt{mpmath} (maximum discrepancy $8.55285 \times 10^{-50}$ across $18$ evaluations). This is a numerical cross-check of the Hilbert series only; it does not test lattice axioms, homology, or individual interval incidences, and it does not constitute a proof of exactness.
+\item \textbf{Pytest suite (\texttt{tests/test\_katthan\_amalgamation.py}):} Runs $6$ unit tests under \texttt{pytest -W error}.
+\item \textbf{Pure-\texttt{Init} Lean~4.36.0 (\texttt{lean/}):} Configured with \texttt{-DwarningAsError=true} and checked with \texttt{lake env lean AuditAxioms.lean} and \texttt{lake env leanchecker --fresh KatthanAmalgamation}. Table~\ref{tab:axioms} lists the $57$ audited declarations grouped by reported axiom set (all within $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$, no \texttt{sorryAx}, no \texttt{Lean.ofReduceBool}, no \texttt{Lean.trustCompiler}).
+Explicit scope boundary: Lean proves the pure logical obstruction theorems \texttt{LA\_ab\_no\_sdepth\_5}, \texttt{LA\_base\_no\_sdepth\_3}, \texttt{L2\_ab\_no\_sdepth\_4}, and \texttt{L1\_ab\_no\_sdepth\_5} directly against \texttt{HVZPartition}, the unique complement partition \texttt{b1\_complement\_unique\_partition}, and the abstract order isomorphism \texttt{amalProd\_order\_iff} / \texttt{prod\_preserves\_bounded\_sublattice}.
+For the finite lattice axioms, canonical generator checks, and interval-partition lower bounds, Lean verifies the corresponding computable Boolean checker predicates (\texttt{checkLatticeBool}, \texttt{checkAtomisticBool}, \texttt{checkBoundedSublatticeBool}, \texttt{checkAmalSetBool}, \texttt{checkCanonicalGens}, \texttt{checkHVZPartBool}, \texttt{checkHVZPart256}); it does \emph{not} formalize the equivalence between those Boolean predicates and \texttt{HVZPartition} / \texttt{LatticeData}, nor does it formalize the HVZ theorem, $\lcm$-lattice invariance~\cite{IKM17}, Smith normal form homology, or the polynomial-ring Stanley-decomposition bridges.
+\item \textbf{Reproducibility caveat:} The reported execution outcomes above (AST counts, \texttt{mpmath} discrepancy, \texttt{pytest} results, Lean compilation, axiom output, and \texttt{leanchecker} replay) belong to the external repository and cannot be independently authenticated from this standalone TeX text without running the repository commands.
 \end{itemize}
 
 \begin{table}[htbp]
 \centering
-\caption{Complete verbatim list of all $57$ declarations audited in \texttt{lean/AuditAxioms.lean}, grouped by exact axiom set reported by Lean~4.36.0.}
+\caption{List of the $57$ declarations audited by \texttt{lean/AuditAxioms.lean} in the companion repository, grouped by reported Lean~4.36.0 axiom set.}
 \label{tab:axioms}
 \scriptsize
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}c>{\raggedright\arraybackslash}p{10.2cm}}
@@ -482,7 +509,7 @@ None & 12 & \texttt{amalPoset\_antisymm}, \texttt{amalPoset\_refl}, \texttt{amal
 \section{Explicit HVZ Interval Partitions}\label{app:partitions}
 
 Each interval $[A, B]$ is written with $A$ and $B$ represented by concatenated variable indices (with $\emptyset$ for the empty set).
-All partitions are stored verbatim in \texttt{data/witnesses.json} and verified in both \texttt{scripts/verify\_zero\_float.py} and Lean~4.36.0.
+All partitions are stored verbatim in \texttt{data/witnesses.json} in the companion repository.
 
 \begin{itemize}
 \item \textbf{$L_2^{\mathrm{ab}}$ ($n=5$, $s=3$, $6$ intervals):}
@@ -518,8 +545,8 @@ $[0,02], [01,014], [4,024], [1,124], [\emptyset,235]$.
 \end{itemize}
 
 \begin{thebibliography}{9}
-
 \fussy
+
 \bibitem{GPW99}
 V.~Gasharov, I.~Peeva, and V.~Welker,
 \emph{The lcm-lattice in monomial resolutions},
@@ -543,6 +570,11 @@ L.~Katth\"an,
 \emph{Stanley depth and simplicial spanning trees},
 J.\ Algebraic Combin.\ \textbf{42} (2015), no.~2, 507-536,
 doi:10.1007/s10801-015-0589-y (arXiv:1410.3666v2).
+
+\bibitem{Phan05}
+J.~Phan,
+\emph{Minimal monomial ideals and linear resolutions},
+preprint (2005), arXiv:math/0511032.
 
 \end{thebibliography}
 

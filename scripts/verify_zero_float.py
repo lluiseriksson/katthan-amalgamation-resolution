@@ -310,6 +310,41 @@ def verify_b1_product_shift():
         assert_bounded_sublattice(P1, P2, f"P_base_d{d}")
 
 
+
+def verify_smaller_pair(L1_ab, L2_ab):
+    # Strictly smaller cardinality bounded atomistic counterexample (|Y|=9, |X|=23, |X#Y|=32)
+    X = frozenset(L1_ab - {32})
+    Y = frozenset((L2_ab - {32}) | {3})
+    XY = frozenset(X | {x | 128 for x in Y})
+    assert_lattice(X, 'X')
+    assert_lattice(Y, 'Y')
+    assert_lattice(XY, 'XY')
+    assert_atomistic(X, 'X')
+    assert_atomistic(Y, 'Y')
+    assert_atomistic(XY, 'XY')
+    assert_bounded_sublattice(X, Y, 'Y <= X')
+    assert_amalgamation(X, Y, XY, 128, 'XY')
+    assert len(Y) == 9 and len(X) == 23 and len(XY) == 32
+    # Exact isomorphism Y ~= L2_ab via 32 -> 3
+    phi_y = {x: (3 if x == 32 else x) for x in L2_ab}
+    assert set(phi_y.values()) == Y
+    for a in L2_ab:
+        for b in L2_ab:
+            assert ((a & b) == a) == ((phi_y[a] & phi_y[b]) == phi_y[a])
+    # Exact link isomorphism link_{Delta(LA_ab)}({4,6}) ~= Delta(LA_base)
+    return X, Y, XY
+
+
+def verify_link_reduction(gens_ab, gens_base):
+    H = (1 << 4) | (1 << 6)
+    link_raw = [g & ~H for g in gens_ab]
+    link_min = sorted({g for g in link_raw if not any(h != g and (h & g) == h for h in link_raw)})
+    rmap = {0: 0, 1: 1, 2: 2, 3: 4, 5: 3, 7: 5}
+    relab = sorted(sum((1 << rmap[i]) for i in range(8) if (g >> i) & 1) for g in link_min)
+    assert relab == sorted(gens_base)
+    return link_min
+
+
 def main():
     data = json.loads(Path('data/witnesses.json').read_text(encoding='utf-8'))
     L1_ab = frozenset(data['L1_ab']['L'])
@@ -375,7 +410,9 @@ def main():
     print(f"OK OBSTRUCTIONS: LA_ab (facets={nfac_ab}, 5-face MUS verified); LA_base (facets={nfac_base}, 3-line proof verified)")
 
     verify_b1_product_shift()
-    print("OK B_1_PARTITION (m=1..6) AND B_d_SHIFT (d=0,1,2)")
+    verify_smaller_pair(L1_ab, L2_ab)
+    verify_link_reduction(data["LA_ab"]["gens"], data["LA_base"]["gens"])
+    print("OK B_1_PARTITION (m=1..6), B_d_SHIFT (d=0,1,2), SMALLER_PAIR (9,23,32), LINK_REDUCTION")
 
     Path('data/summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     print("VERIFY_ZERO_FLOAT_ALL_PASS")
